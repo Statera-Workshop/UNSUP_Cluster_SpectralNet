@@ -1,0 +1,17 @@
+{
+ "name": "unsb_spectralnet",
+ "group": "UNSUP_B",
+ "stage": "S-train",
+ "verdict": "fail",
+ "reason": "NMI not above random assignment + 0.05",
+ "metric": "NMI",
+ "value": 0.0184,
+ "chance": 0.0136,
+ "first10_loss": 0.03346,
+ "last10_loss": 0.0,
+ "gpu_h": 0.002,
+ "gpu": "0",
+ "seed": 777,
+ "date": "2026-12-28 07:38",
+ "notes": "SpectralNet (Shaham et al. 2018) on frozen ImageNet ResNet-18 features: MLP with an orthonormalisation (Cholesky) output layer, loss sum_ij W_ij ||y_i - y_j||^2 with a Gaussian kNN affinity (k 10) per batch of 512; k-means on the 36-d outputs. Workshop: no Siamese affinity network; ACC 0.038, 17 clusters used; seed 777"
+}
