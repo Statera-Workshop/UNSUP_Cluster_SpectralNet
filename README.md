@@ -18,8 +18,8 @@
 ## What failed
 
 - Verdict: **fail** - NMI not above random assignment + 0.05
-- NMI: **0.0161** (reference: 0.0137)
-- Training loss, first 10 % -> last 10 % of steps: 0.07919 -> 0.0
+- NMI: **0.0341** (reference: 0.0212)
+- Training loss, first 10 % -> last 10 % of steps: 0.08502 -> 9e-05
 - Our setup is a small, simplified benchmark with a fixed budget and no tuning (see the docstring of the
   script in `code/`), so the cause may be our simplification rather than the method.
 
@@ -42,15 +42,15 @@ Part of the *Physical AI* model library of **Statera-Workshop** (PAI-SG Phase 3)
 | What was run | trained here (short fixed budget) |
 | Data | Crop36 R18 features |
 | Verdict | **fail** - NMI not above random assignment + 0.05 |
-| Metric | NMI = **0.0161** (reference: chance / trivial baseline = 0.0137) |
-| Training loss, first 10 % → last 10 % | 0.07919 → 0.0 |
+| Metric | NMI = **0.0341** (reference: chance / trivial baseline = 0.0212) |
+| Training loss, first 10 % → last 10 % | 0.08502 → 9e-05 |
 | Compute | 0.002 GPU-h on one RTX 4090, seed 777 |
 
 ![training loss](results/curve.png)
 
 ## Notes
 
-SpectralNet (Shaham et al. 2018) on frozen ImageNet ResNet-18 features: MLP with an orthonormalisation (Cholesky) output layer, loss sum_ij W_ij ||y_i - y_j||^2 with a Gaussian kNN affinity (k 10) per batch of 512; k-means on the 36-d outputs. Workshop: no Siamese affinity network; ACC 0.035, 19 clusters used; seed 777
+SpectralNet (Shaham et al. 2018) on frozen ImageNet ResNet-18 features: MLP with an orthonormalisation (Cholesky) output layer, loss sum_ij W_ij ||y_i - y_j||^2 with a Gaussian kNN affinity (k 10) per batch of 512; k-means on the 36-d outputs. Workshop: no Siamese affinity network; ACC 0.035, 31 clusters used; seed 777
 
 ## Method and Workshop deviations
 
@@ -62,7 +62,7 @@ See the docstring at the top of `code/unsup_b.py`: it names the paper, what is i
 # 1. data (see code/prep_*.py where present), 2. the check:
 python code/unsup_b.py --model spectralnet
 python - <<'EOF'
-import json; print(json.load(open("runs/unsb_spectralnet_fix/result.json")))
+import json; print(json.load(open("runs/unsb_spectralnet_fix2/result.json")))
 EOF
 ```
 
